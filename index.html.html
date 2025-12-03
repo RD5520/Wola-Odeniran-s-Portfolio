@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wola Odeniran - Managing Editor Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header h2 {
+            font-size: 1.5em;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        
+        .contact-info a:hover {
+            opacity: 1;
+        }
+        
+        .summary {
+            background: #f8f9fa;
+            padding: 40px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .summary h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .summary p {
+            font-size: 1.1em;
+            color: #555;
+        }
+        
+        .highlight-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: white;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card h4 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .stat-card p {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+        
+        .content-section {
+            padding: 40px;
+        }
+        
+        .section-title {
+            color: #1e3c72;
+            font-size: 2em;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .experience-item {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .experience-header h3 {
+            color: #1e3c72;
+            font-size: 1.4em;
+        }
+        
+        .experience-header .company {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .experience-header .date {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .experience-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .experience-item li {
+            padding-left: 30px;
+            margin-bottom: 12px;
+            position: relative;
+            color: #555;
+        }
+        
+        .experience-item li:before {
+            content: "▹";
+            position: absolute;
+            left: 10px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .skill-category {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 4px solid #667eea;
+        }
+        
+        .skill-category h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+        }
+        
+        .skill-category li {
+            padding: 5px 0;
+            color: #555;
+        }
+        
+        .publications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .publication-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .publication-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+        
+        .publication-card h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .cta-section h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1e3c72;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            header h2 {
+                font-size: 1.2em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Wola Odeniran</h1>
+            <h2>Managing Editor & Digital Content Strategist</h2>
+            <div class="contact-info">
+                <span>📍 Rockville, Maryland</span>
+                <a href="tel:240-559-7621">📞 240-559-7621</a>
+                <a href="mailto:edwritereditorial@gmail.com">✉️ edwritereditorial@gmail.com</a>
+                <a href="https://linkedin.com/in/wola-odeniran-64a34772" target="_blank">💼 LinkedIn</a>
+            </div>
+        </header>
+        
+        <div class="summary">
+            <h3>Professional Summary</h3>
+            <p>Results-driven Managing Editor with over 12 years of editorial excellence across finance, technology, and sports media. Proven track record of leveraging data analytics and SEO strategies to drive substantial revenue growth. Specialized in creating SEC-compliant content, managing cross-functional teams, and developing strategic content that engages millions of readers monthly.</p>
+        </div>
+        
+        <div class="highlight-stats">
+            <div class="stat-card">
+                <h4>$224M</h4>
+                <p>Digital Revenue Generated Q2 2025</p>
+            </div>
+            <div class="stat-card">
+                <h4>44M+</h4>
+                <p>Monthly Readers Reached</p>
+            </div>
+            <div class="stat-card">
+                <h4>7%</h4>
+                <p>Revenue Increase YoY</p>
+            </div>
+            <div class="stat-card">
+                <h4>68M+</h4>
+                <p>Email Campaign Recipients</p>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h3>Personal Finance Feature Writer</h3>
+                        <p class="company">Investopedia</p>
+                    </div>
+                    <span class="date">Feb 2025 - Present</span>
+                </div>
+                <ul>
+                    <li>Spearheaded SEO optimization and data analytics initiatives that increased digital revenue by 7% to $224 million in Q2 2025 within one quarter year-over-year</li>
+                    <li>Produced SEC-compliant articles on retirement planning and investing strategies, reaching over 44 million readers monthly</li>
+                    <li>Enhanced financial literacy through accessible, high-quality content that drives engagement and revenue growth</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h3>Email Marketing Analyst/Technical Writer</h3>
+                        <p class="company">Choice Hotels International</p>
+                    </div>
+                    <span class="date">May 2025 - Jul 2025</span>
+                </div>
+                <ul>
+                    <li>Designed and executed email campaigns using Marigold, Percolate, and Amperity for 68 million+ Choice Privileges members</li>
+                    <li>Drove 7% increase in partnership revenues to $27.1 million in Q2 2025 through strategic campaign optimization</li>
+                    <li>Developed HTML templates via Dreamweaver and authored comprehensive technical documentation, improving operational efficiency by 15% within six months</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h3>Personal Finance Writer/Editor</h3>
+                        <p class="company">SmartAsset</p>
+                    </div>
+                    <span class="date">May 2022 - Dec 2024</span>
+                </div>
+                <ul>
+                    <li>Created high-quality financial content for 3.3 million monthly users, contributing to 54% user growth in 2024</li>
+                    <li>Launched SmartAdvisorMinute e-newsletter using HTML in Salesforce/BlueShift, expanding audience engagement channels</li>
+                    <li>Led project meetings analyzing traffic trends and ensuring SEC compliance, driving impressive engagement metrics of 5:54 average session duration and 1.66 pages per visit</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h3>Content Manager and Copywriter</h3>
+                        <p class="company">Angels + Entrepreneurs (Agora Financial)</p>
+                    </div>
+                    <span class="date">Sep 2021 - May 2022</span>
+                </div>
+                <ul>
+                    <li>Spearheaded content strategy for Shark Tank's Daymond John, achieving 19% increase in audience engagement within six months</li>
+                    <li>Enhanced startup visibility for 10+ IPO-targeting companies, resulting in 30% increase in brand engagement through strategic project management using Monday.com and Jira</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h3>Managing Editor</h3>
+                        <p class="company">InvestorPlace</p>
+                    </div>
+                    <span class="date">Jun 2017 - Jun 2021</span>
+                </div>
+                <ul>
+                    <li>Managed seven investment newsletters, publishing to 200,000+ subscribers weekly via WordPress and Salesforce</li>
+                    <li>Edited sophisticated financial content covering mutual funds, ETFs, options trading, and economic analysis</li>
+                    <li>Created HTML newsletters in Adobe InDesign, produced technical documentation, and edited multimedia content in Filmora</li>
+                    <li>Edited five comprehensive investment guidebooks, providing subscribers with valuable reference materials</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h3>Writer, RavensWire</h3>
+                        <p class="company">USA Today Sports</p>
+                    </div>
+                    <span class="date">Jan 2017 - May 2020</span>
+                </div>
+                <ul>
+                    <li>Produced NFL and Baltimore Ravens coverage including breaking news, player analysis, and game recaps that generated substantial traffic through compelling headlines</li>
+                    <li>Served as guest analyst on Fox Sports Radio AM 1340, with articles featured on BaltimoreRavens.com and NFL.com</li>
+                    <li>Built strong media relationships securing exclusive interviews with players and coaches</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content-section" style="background: #f8f9fa;">
+            <h2 class="section-title">Core Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>📝 Editorial Excellence</h4>
+                    <ul>
+                        <li>SEO Strategy & Implementation</li>
+                        <li>SEC-Compliant Content Creation</li>
+                        <li>Data Analytics & Performance Optimization</li>
+                        <li>Managing Editorial Teams</li>
+                        <li>Content Strategy Development</li>
+                        <li>Copy Editing & Proofreading</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>💻 Technical Proficiency</h4>
+                    <ul>
+                        <li>HTML, JavaScript, C#</li>
+                        <li>WordPress, Salesforce, Drupal</li>
+                        <li>Adobe Creative Suite</li>
+                        <li>Unity 3D Game Development</li>
+                        <li>Dreamweaver, Visual Studio</li>
+                        <li>GitHub, AWS</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>📊 Marketing & Analytics</h4>
+                    <ul>
+                        <li>Google Analytics & SEO</li>
+                        <li>Email Marketing (Marigold, Percolate)</li>
+                        <li>A/B Testing & Optimization</li>
+                        <li>KPI Analysis & Reporting</li>
+                        <li>Amperity, MailChimp</li>
+                        <li>Account-Based Marketing</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>🎯 Project Management</h4>
+                    <ul>
+                        <li>Jira, Asana, Airtable</li>
+                        <li>Monday.com, SharePoint</li>
+                        <li>Cross-Functional Team Leadership</li>
+                        <li>Agile Workflow Management</li>
+                        <li>Resource Planning & Allocation</li>
+                        <li>Stakeholder Communication</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">Featured Publications</h2>
+            <div class="publications">
+                <div class="publication-card">
+                    <h4>Investopedia</h4>
+                    <p>Personal Finance & Investment Articles</p>
+                </div>
+                <div class="publication-card">
+                    <h4>SmartAsset</h4>
+                    <p>Financial Planning Content & E-Letters</p>
+                </div>
+                <div class="publication-card">
+                    <h4>USA Today Sports</h4>
+                    <p>NFL & Ravens Coverage</p>
+                </div>
+                <div class="publication-card">
+                    <h4>InvestorPlace</h4>
+                    <p>Investment Newsletters & Guidebooks</p>
+                </div>
+                <div class="publication-card">
+                    <h4>Fidelity</h4>
+                    <p>Investment Newsletter Content</p>
+                </div>
+                <div class="publication-card">
+                    <h4>Vanguard</h4>
+                    <p>Independent Adviser Content</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section" style="background: #f8f9fa;">
+            <h2 class="section-title">Education & Recognition</h2>
+            <div class="experience-item">
+                <h3>Master's in Artificial Intelligence for Business</h3>
+                <p class="company">University of Baltimore</p>
+            </div>
+            <div class="experience-item">
+                <h3>Bachelor's in Simulation and Game Design</h3>
+                <p class="company">University of Baltimore (2016-2020)</p>
+                <p style="margin-top: 10px; color: #667eea; font-weight: 600;">🏆 National Society of Leadership and Success (NSLS) Member</p>
+                <p style="margin-top: 5px; color: #667eea; font-weight: 600;">🎓 France-Merrick Scholarship Recipient (2025)</p>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h3>Let's Connect</h3>
+            <p style="margin-bottom: 30px; font-size: 1.1em;">Ready to drive revenue growth through strategic editorial leadership</p>
+            <a href="mailto:edwritereditorial@gmail.com" class="cta-button">Email Me</a>
+            <a href="https://linkedin.com/in/wola-odeniran-64a34772" class="cta-button" target="_blank">View LinkedIn</a>
+        </div>
+    </div>
+</body>
+</html>
